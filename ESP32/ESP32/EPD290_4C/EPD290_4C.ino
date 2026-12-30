@@ -52,7 +52,8 @@ static void draw_demo(UBYTE *image_buffer)
     // 3. Draw text and numbers.
     Paint_DrawString_EN(95, 0, "Four color e-Paper", &Font16, EPD_RED, EPD_YELLOW);
     Paint_DrawString_EN(180, 20, "2.9 Inch e-Paper", &Font12, EPD_YELLOW, EPD_BLACK);
-    Paint_DrawString_CN(170, 40, "你好世界!", &Font24CN, EPD_RED, EPD_WHITE);
+    Paint_DrawString_CN(160, 40, "你好世界", &Font24CN, EPD_RED, EPD_WHITE);
+    Paint_DrawChar(288, 55, '!', &Font12, EPD_RED, EPD_WHITE);
     Paint_DrawString_EN(210, 80, "Hello World!", &Font12, EPD_YELLOW, EPD_BLACK);
     Paint_DrawNum(250, 35, 123456, &Font12, EPD_RED, EPD_WHITE);
 

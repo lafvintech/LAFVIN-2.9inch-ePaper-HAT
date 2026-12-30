@@ -41,7 +41,8 @@ the SCK or MOSI macros does not reroute that hardware peripheral.
 
 ## ESP32-S3 wiring
 
-`EPD_BOARD_ESP32_S3` is the default profile.
+Open [EPD290_4C.ino](ESP32/ESP32S3/EPD290_4C/EPD290_4C.ino) in Arduino IDE
+and select your ESP32-S3 board.
 
 | E-paper pin | ESP32-S3 GPIO |
 | --- | --- |
@@ -56,6 +57,9 @@ the SCK or MOSI macros does not reroute that hardware peripheral.
 
 ## Classic ESP32 wiring
 
+Open [EPD290_4C.ino](ESP32/ESP32/EPD290_4C/EPD290_4C.ino) in Arduino IDE
+and select your ESP32 board.
+
 | E-paper pin | ESP32 GPIO |
 | --- | --- |
 | VCC | Module-rated supply |
@@ -67,22 +71,11 @@ the SCK or MOSI macros does not reroute that hardware peripheral.
 | RST | GPIO19 |
 | BUSY | GPIO21 |
 
-To select the classic ESP32 profile, change:
+Both ESP32 examples use a 4 MHz SPI clock. Edit the pin macros or `EPD_SPI_FREQUENCY`
+in the configuration for your board:
 
-```cpp
-#define EPD_BOARD_PROFILE EPD_BOARD_ESP32_S3
-```
-
-to:
-
-```cpp
-#define EPD_BOARD_PROFILE EPD_BOARD_ESP32_CLASSIC
-```
-
-The ESP32 pin profiles and 4 MHz SPI frequency are defined in:
-
-- `EPD154_4C/ESP32/EPD154_4C/BoardConfig.h`
-- `EPD290_4C/ESP32/EPD290_4C/BoardConfig.h`
+- [ESP32 BoardConfig.h](ESP32/ESP32/EPD290_4C/BoardConfig.h)
+- [ESP32-S3 BoardConfig.h](ESP32/ESP32S3/EPD290_4C/BoardConfig.h)
 
 Individual `EPD_*_PIN` macros may also be supplied by the build configuration.
 
