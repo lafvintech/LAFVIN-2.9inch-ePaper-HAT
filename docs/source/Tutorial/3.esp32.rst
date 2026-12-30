@@ -76,10 +76,10 @@ Keep the other files in the same folder as ``EPD290_4C.ino``.
      - Sketch
      - Example entry under **Tools → Board**
    * - ESP32
-     - ``ESP32/ESP32/EPD290_4C/EPD290_4C.ino``
+     - ``ESP32/EPD290_4C/EPD290_4C.ino``
      - **ESP32 Dev Module**
    * - ESP32-S3
-     - ``ESP32/ESP32S3/EPD290_4C/EPD290_4C.ino``
+     - ``ESP32S3/EPD290_4C/EPD290_4C.ino``
      - **ESP32S3 Dev Module**
 
 Select the entry for your specific development board if Arduino IDE lists it.

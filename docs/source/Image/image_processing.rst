@@ -219,8 +219,8 @@ Arduino UNO R4, ESP32, or ESP32-S3
 2. Copy the generated C and H files into the folder containing your sketch:
 
    * **Arduino UNO R4** uses ``Arduino/EPD290_4C/``.
-   * **ESP32** uses ``ESP32/ESP32/EPD290_4C/``.
-   * **ESP32-S3** uses ``ESP32/ESP32S3/EPD290_4C/``.
+   * **ESP32** uses ``ESP32/EPD290_4C/``.
+   * **ESP32-S3** uses ``ESP32S3/EPD290_4C/``.
 
 3. Replace the existing image C files. Keep only one C file defining each
    image array in the sketch folder; move backup copies outside that folder.
