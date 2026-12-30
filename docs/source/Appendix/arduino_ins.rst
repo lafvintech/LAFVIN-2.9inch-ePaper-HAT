@@ -102,8 +102,5 @@ Arduinowill download these files automaticly. Wait for the installation to compl
 
 .. image:: img/env_5.png
 
-When finishing installation, click Tools in the Menus again and select Board: 
-"Arduino Uno", and then you can see information of ESP32. click "ESP32-S3 Dev Module" 
-so that the ESP32-S3 programming development environment is configured.
-
-.. image:: img/env_6.png
+After installation, choose the board and sketch for your hardware in the
+:ref:`ESP32 and ESP32-S3 guide <esp32_examples>`.

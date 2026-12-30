@@ -4,7 +4,8 @@ Image Preparation
 =================
 
 Use **LAFVIN Four-Color Image Converter v1.0** to prepare your own images for
-Raspberry Pi, Arduino UNO R4 or ESP32. One export creates a BMP image and the
+Raspberry Pi, Arduino UNO R4, ESP32, or ESP32-S3. One export creates a BMP
+image and the
 matching C array, so you can use the same artwork on all three platforms.
 
 Supported Displays
@@ -183,7 +184,7 @@ With **File name = img1**, the tool creates:
    * - ``img1.bmp``
      - Uncompressed 24-bit RGB BMP for the Raspberry Pi C and Python examples.
    * - ``img1.c``
-     - Native four-color pixel array for the Arduino and ESP32 examples.
+     - Native four-color pixel array for the Arduino, ESP32, and ESP32-S3 examples.
    * - ``img1.h``
      - Header declaring the array for use from C or C++ code.
 
@@ -211,14 +212,15 @@ Raspberry Pi: C or Python
    into both folders if you want both examples to show the same image. Keep
    the other files in each folder, including the Python demo's font file.
 
-Arduino UNO R4 or ESP32
-^^^^^^^^^^^^^^^^^^^^^^^
+Arduino UNO R4, ESP32, or ESP32-S3
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Export your images as **img1** and **img2** with the **2.9-inch** model selected.
 2. Copy the generated C and H files into the folder containing your sketch:
 
-   * Arduino UNO R4: ``Arduino/EPD290_4C/``
-   * ESP32: ``ESP32/EPD290_4C/``
+   * **Arduino UNO R4** uses ``Arduino/EPD290_4C/``.
+   * **ESP32** uses ``ESP32/ESP32/EPD290_4C/``.
+   * **ESP32-S3** uses ``ESP32/ESP32S3/EPD290_4C/``.
 
 3. Replace the existing image C files. Keep only one C file defining each
    image array in the sketch folder; move backup copies outside that folder.
@@ -226,7 +228,7 @@ Arduino UNO R4 or ESP32
    **gImage_img1** and **gImage_img2**, which the existing sketch already uses.
    No change to its image-display calls is required.
 5. Compile and upload **EPD290_4C.ino** again, following :ref:`arduino` or the
-   :doc:`ESP32 guide </Tutorial/3.esp32>`.
+   :ref:`ESP32 and ESP32-S3 guide <esp32_examples>`.
 
 The generated arrays are ready for the examples' **EPD_Display()** calls.
 No additional image-array conversion is needed. For a custom file name,
@@ -239,7 +241,7 @@ Troubleshooting
 **The preview rotates, but the example still shows the old orientation.**
 
 Export again after changing **Image rotation**, then replace the correct BMP
-or C file. For Arduino or ESP32, compile and upload the sketch again.
+or C file. For Arduino, ESP32, or ESP32-S3, compile and upload the sketch again.
 
 **The Python example reports an unexpected image size.**
 

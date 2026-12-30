@@ -1,126 +1,122 @@
-ESP32
-=====
+.. _esp32_examples:
 
-.. note::
+ESP32 and ESP32-S3
+==================
 
-   Before compiling or uploading the example, install the **esp32** board
-   package by **Espressif Systems** in Arduino IDE. Follow
-   :ref:`Environment Configuration <install_esp32_board_package>` to complete
-   the installation. If the package is already installed, continue below.
+Use an **ESP32** or **ESP32-S3** development board to run this example.
 
 Hardware Connection
 -------------------
 
-Use the module's 8-pin header. The examples provide a default
-ESP32-S3 profile and an alternate classic ESP32 profile. 
-Link according to the table below.
+Disconnect power before wiring the module. Connect its 8-pin interface using
+the column for your board.
 
-ESP32-S3 (default)
-^^^^^^^^^^^^^^^^^^^
-
-.. list-table:: ESP32-S3 Pin Correspondence Table
+.. list-table::
    :header-rows: 1
-   :widths: 45 55
-   :class: longtable
+   :widths: 40 30 30
 
    * - E-paper module pin
-     - ESP32-S3 GPIO
+     - ESP32
+     - ESP32-S3
    * - VCC
-     - 3.3V
+     - 3.3 V
+     - 3.3 V
    * - GND
      - GND
-   * - DIN / MOSI
-     - GPIO41
-   * - CLK / SCK
-     - GPIO42
-   * - CS
-     - GPIO4
-   * - DC
-     - GPIO5
-   * - RST
-     - GPIO35
-   * - BUSY
-     - GPIO36
-
-Classic ESP32
-^^^^^^^^^^^^^
-
-.. list-table:: Classic ESP32 Pin Correspondence Table
-   :header-rows: 1
-   :widths: 45 55
-   :class: longtable
-
-   * - E-paper module pin
-     - ESP32 GPIO
-   * - VCC
-     - 3.3V
-   * - GND
      - GND
    * - DIN / MOSI
      - GPIO2
+     - GPIO41
    * - CLK / SCK
      - GPIO4
+     - GPIO42
    * - CS
      - GPIO5
+     - GPIO4
    * - DC
      - GPIO18
+     - GPIO5
    * - RST
      - GPIO19
+     - GPIO35
    * - BUSY
      - GPIO21
+     - GPIO36
 
-For classic ESP32, select ``EPD_BOARD_ESP32_CLASSIC`` instead of the default
-``EPD_BOARD_ESP32_S3`` profile in the matching LAFVIN-EPD board configuration.
+Both sketches use a 4 MHz SPI clock. Edit ``BoardConfig.h`` in the sketch folder
+to change the pins or SPI frequency.
 
-.. figure:: img/switch.png
-   :align: center
-   :width: 80%
+.. note::
 
-The module regulates the supply internally and level-translates the host
-signals. The reference driver sets the SPI frequency to 4 MHz.
+   Some ESP32-S3 boards reserve GPIO35 and GPIO36 for flash or PSRAM. If your
+   board reserves these pins, choose two available GPIOs and set
+   ``EPD_RST_PIN`` and ``EPD_BUSY_PIN`` in ``BoardConfig.h`` to match your
+   wiring. See the `Espressif ESP32-S3-DevKitC-1 hardware guide
+   <https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html#pin-layout>`_.
+
+Install Arduino IDE
+-------------------
+
+Follow :ref:`install_arduino_ide` to install Arduino IDE. Install the
+**esp32** board package by **Espressif Systems** using the steps in
+:ref:`Environment Configuration <install_esp32_board_package>`.
 
 Run The Demo
---------------
+------------
 
-Download the code by clicking this link: `Download Code <https://codeload.github.com/lafvintech/LAFVIN-2.9inch-ePaper-HAT/zip/refs/heads/main>`_
+`Download the example project <https://codeload.github.com/lafvintech/LAFVIN-2.9inch-ePaper-HAT/zip/refs/heads/main>`_
+and extract the ZIP. Open the sketch that matches your board in Arduino IDE.
+Keep the other files in the same folder as ``EPD290_4C.ino``.
 
-After downloading and extracting the files, navigate to the ESP32/EPD290_4C folder where you'll find the example programs:
+.. list-table::
+   :header-rows: 1
+   :widths: 15 50 35
 
-.. figure:: img/fold3.png
-   :align: center
-   :width: 80%
-   
-   *Arduino Example Folder*
+   * - Board
+     - Sketch
+     - Example entry under **Tools → Board**
+   * - ESP32
+     - ``ESP32/ESP32/EPD290_4C/EPD290_4C.ino``
+     - **ESP32 Dev Module**
+   * - ESP32-S3
+     - ``ESP32/ESP32S3/EPD290_4C/EPD290_4C.ino``
+     - **ESP32S3 Dev Module**
 
-Open the EPD290_4C.ino file:
+Select the entry for your specific development board if Arduino IDE lists it.
 
-.. figure:: img/fold4.png
-   :align: center
-   :width: 80%
-   
-   *Opening the Example File*
+Connect the development board with a USB data cable. Under **Tools → Port**,
+select the port that appears when you plug in the board.
 
-Select the corresponding Board and Port in the Tools menu of the Arduino IDE:
+.. note::
 
-.. figure:: img/esp32s3-1.png
-   :align: center
-   :width: 60%
-   
-   *Esp32s3 Selecting Board and Port*
+   For ESP32, use the board's USB-to-UART port. On ESP32-S3, set **USB CDC On Boot**
+   to match the connector you use.
 
-.. figure:: img/esp32-1.png
-   :align: center
-   :width: 60%
-   
-   *Esp32 Selecting Board and Port*
+   * **Native USB** (often labelled **USB**). Set **USB CDC On Boot** to
+     **Enabled** and **USB Mode** to **Hardware CDC and JTAG**. Select the
+     native USB serial port in Arduino IDE. On Windows it may appear as
+     **USB JTAG/serial debug unit**.
+   * **USB-to-UART** (often labelled **UART**). Set **USB CDC On Boot** to
+     **Disabled**. Select the USB-to-UART bridge's port, such as the one listed
+     as CH343 or CP210x on Windows.
 
-Finally, click upload. A successful upload will look like this (Arduino 2.3.10):
+1. Click **Upload** in Arduino IDE.
+2. Open **Serial Monitor** and set it to **115200 baud**. On ESP32-S3,
+   reselect the port if the board reconnects with a different port name.
+3. Press **RESET** or **EN** to run the demo from the beginning. The first
+   sketch log is ``LAFVIN 2.9-inch four-color EPD demo``.
 
 .. figure:: img/esp32s3-2.png
    :align: center
    :width: 80%
-   
-   *Successful Upload*
+   :alt: Arduino IDE output after a successful ESP32-S3 upload.
+
+   A successful upload in Arduino IDE.
+
+The demo clears the display, shows two sample images, and draws a test screen
+with shapes, colour blocks, and text. It then clears the screen and puts the
+panel to sleep. The final serial message is ``Demo complete``. Press **RESET**
+or **EN** to run it again.
 
 .. image:: ../Product/img/esp32s3-demo-cropped.jpg
    :align: center
